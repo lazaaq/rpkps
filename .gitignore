@@ -13,4 +13,4 @@ yarn-error.log
 /.idea
 /.vscode
 
-public/gambar/*
+public/gambar/*/deploy/DEMO_ACCOUNTS.md

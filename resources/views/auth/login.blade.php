@@ -67,6 +67,56 @@
                     </form>
                 </div>
             </div>
+
+            @if (config('app.demo_password'))
+                <div class="card mt-3 border-info">
+                    <div class="card-header bg-info bg-opacity-10">
+                        <strong>Akun Demo</strong>
+                        <small class="text-muted d-block">Klik salah satu peran untuk mengisi form login otomatis.</small>
+                    </div>
+                    <div class="card-body p-0">
+                        <table class="table table-sm table-hover mb-0 align-middle">
+                            <thead>
+                                <tr>
+                                    <th class="ps-3">Peran</th>
+                                    <th>Email</th>
+                                    <th>Password</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (['Kaprodi' => 'kaprodi', 'Akademik' => 'akademik', 'Dosen' => 'dosen', 'Mahasiswa' => 'mahasiswa'] as $roleLabel => $roleKey)
+                                    <tr>
+                                        <td class="ps-3">{{ $roleLabel }}</td>
+                                        <td><code>{{ $roleKey }}@rpkps.demo</code></td>
+                                        <td><code>{{ config('app.demo_password') }}</code></td>
+                                        <td class="text-end pe-3">
+                                            <button type="button" class="btn btn-sm btn-outline-primary demo-fill"
+                                                data-email="{{ $roleKey }}@rpkps.demo"
+                                                data-password="{{ config('app.demo_password') }}">
+                                                Gunakan
+                                            </button>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="card-footer small text-muted">
+                        Data pada aplikasi ini adalah data contoh untuk keperluan demo portfolio.
+                    </div>
+                </div>
+
+                <script>
+                    document.querySelectorAll('.demo-fill').forEach(function (btn) {
+                        btn.addEventListener('click', function () {
+                            document.getElementById('email').value = btn.dataset.email;
+                            document.getElementById('password').value = btn.dataset.password;
+                            document.getElementById('password').focus();
+                        });
+                    });
+                </script>
+            @endif
         </div>
     </div>
 </div>
